@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardHeader, 
   CardContent,
+  CardHeader,
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import { Percent, Plus, Trash, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import {
@@ -16,180 +16,185 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
-const AddAmbulance = () => {
+const AddDriver = () => {
   return (
     <>
-      {/* Ambulance Publish bar */}
+      {/* Driver Header */}
       <Card className="p-4 flex flex-row max-sm:flex-col items-center justify-between">
         <div>
-          <CardTitle className="max-sm:text-center">Add New Ambulance</CardTitle>
+          <CardTitle className="max-sm:text-center">Add New Driver</CardTitle>
           <CardDescription className="text-sm text-muted-foreground">
-            Last Update 28 April 2024 at 8:43 PM
+            Register a new driver and their vehicle details.
           </CardDescription>
         </div>
-
         <div className="flex items-center gap-2">
-          <Button variant="outline" className="flex items-center gap-1">
-            <Trash size={16} />
+          <Button variant="secondary" className="cursor-pointer">
+            Save Draft
           </Button>
-          <Button variant="secondary">Save Draft</Button>
-          <Button variant="default">Publish</Button>
+          <Button variant="default" className="cursor-pointer">
+            Register Driver
+          </Button>
         </div>
       </Card>
 
-      {/* Main Layout Section */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        {/* Left: Ambulance Form */}
+      {/* Driver Layout Section */}
+      <div className="grid grid-cols-1 xl:grid-cols-2  gap-6">
+        {/* Main Content - Driver Details Form */}
+
         <div className="col-span-1">
-          <Card className="p-4 py-6 h-">
+          <Card className="p-4 py-6 h-full">
             <CardHeader className="flex flex-row gap-2 items-center justify-between p-0">
               <div>
-                <CardTitle>Ambulance Details</CardTitle>
-                <CardDescription>Key info to describe and display your ambulance.</CardDescription>
+                <CardTitle>Driver Details</CardTitle>
+                <CardDescription>
+                  Manage the driver's account and personal information.
+                </CardDescription>
               </div>
-              <Button variant="outline" size="sm" className="rounded-lg">
-                Status: Draft
-              </Button>
+              <div>
+                <Button variant="outline" size="sm" className="rounded-lg">
+                  Status: Pending
+                </Button>
+              </div>
             </CardHeader>
 
-            <Tabs defaultValue="general" className="mb-6">
-  <TabsContent value="general">
-    <form className="space-y-6">
-      {/* Ambulance Name */}
+            <Tabs defaultValue="account" className="mb-6">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="account">Driver Account</TabsTrigger>
+                <TabsTrigger value="details">Driver Details</TabsTrigger>
+              </TabsList>
+
+              {/* Driver Account Tab Content */}
+              <TabsContent value="account">
+                <form className="space-y-6">
+                  {/* Name */}
+                  <div>
+                    <Label htmlFor="name">Full Name</Label>
+                    <Input
+                      id="name"
+                      placeholder="e.g. Ali Khan"
+                      className="mt-2"
+                    />
+                  </div>
+
+                  {/* Email */}
+                  <div>
+                    <Label htmlFor="email">Email Address</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="e.g. ali.khan@example.com"
+                      className="mt-2"
+                    />
+                  </div>
+
+                  {/* Password */}
+                  <div>
+                    <Label htmlFor="password">Password</Label>
+                    <Input
+                      id="password"
+                      type="password"
+                      placeholder="Enter password"
+                      className="mt-2"
+                    />
+                  </div>
+
+                  {/* Confirm Password */}
+                  <div>
+                    <Label htmlFor="confirm-password">Confirm Password</Label>
+                    <Input
+                      id="confirm-password"
+                      type="password"
+                      placeholder="Confirm password"
+                      className="mt-2"
+                    />
+                  </div>
+                </form>
+              </TabsContent>
+
+            <TabsContent value="details">
+  <form className="space-y-6">
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+      {/* Phone Number */}
       <div>
-        <Label htmlFor="ambulanceName">
-          Ambulance Name <span className="text-red-500">*</span>
-        </Label>
+        <Label htmlFor="phone">Phone Number</Label>
         <Input
-          id="ambulanceName"
-          placeholder="e.g. Ambulance #1"
+          id="phone"
+          placeholder="e.g. +92 3XX XXXXXXX"
           className="mt-2"
         />
       </div>
 
-      {/* Ambulance Type & Status */}
-      <div className="grid grid-cols-2 gap-6">
-        <div>
-          <Label htmlFor="ambulanceType">
-            Ambulance Type <span className="text-red-500">*</span>
-          </Label>
-          <Select defaultValue=""  >
-            <SelectTrigger className="mt-2 w-full">
-              <SelectValue placeholder="Select type" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="BLS">BLS</SelectItem>
-              <SelectItem value="ALS">ALS</SelectItem>
-              <SelectItem value="ICU">ICU</SelectItem>
-              <SelectItem value="Neonatal">Neonatal</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div>
-          <Label htmlFor="status">
-            Status <span className="text-red-500">*</span>
-          </Label>
-          <Select defaultValue=""  >
-            <SelectTrigger className="mt-2 w-full">
-              <SelectValue placeholder="Choose status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="AVAILABLE">Available</SelectItem>
-              <SelectItem value="BUSY">Busy</SelectItem>
-              <SelectItem value="MAINTENANCE">Maintenance</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
-  
-
-      {/* License & Model */}
-      <div className="grid grid-cols-2 gap-6">
-        <div>
-          <Label htmlFor="licensePlate">License Plate</Label>
-          <Input id="licensePlate" placeholder="e.g. ABC 123" className="mt-2" />
-        </div>
-
-        <div>
-          <Label htmlFor="ambulanceModel">Ambulance Model</Label>
-          <Input
-            id="ambulanceModel"
-            placeholder="e.g. Ford Transit, Mercedes Sprinter"
-            className="mt-2"
-          />
-        </div>
-      </div>
-
-      {/* Description */}
+      {/* Date of Birth */}
       <div>
-        <Label htmlFor="description">Description</Label>
-        <Textarea
-          id="description"
-          rows={6}
-          placeholder="Write a short description highlighting key features and equipment"
-          className="mt-3 min-h-[150px]"
+        <Label htmlFor="dob">Date of Birth</Label>
+        <Input id="dob" type="date" className="mt-2" />
+      </div>
+
+      {/* Hire Date */}
+      <div>
+        <Label htmlFor="hire-date">Hire Date</Label>
+        <Input id="hire-date" type="date" className="mt-2" />
+      </div>
+
+  {/* Vehicle Dropdown */}
+<div>
+  <Label htmlFor="vehicle">Assign Vehicle (Ambulance)</Label>
+  <Select>
+    <SelectTrigger className="mt-2 w-full">
+      <SelectValue placeholder="Select Ambulance" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="1">BLS - ABC123</SelectItem>
+      <SelectItem value="2">ALS - XYZ456</SelectItem>
+      <SelectItem value="3">ICU - LMN789</SelectItem>
+    </SelectContent>
+  </Select>
+</div>
+
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+      {/* License Number */}
+      <div>
+        <Label htmlFor="license-number">License Number</Label>
+        <Input
+          id="license-number"
+          placeholder="e.g. XXXXXXXXXX"
+          className="mt-2"
         />
       </div>
-    </form>
-  </TabsContent>
-</Tabs>
 
-          </Card>
-        </div>
-        
-
-        {/* Right: Image Upload */}
-        <div className="col-span-1 space-y-6">
-    <Card className="rounded-xl">
-  <CardContent >
-
-
-    <div className="mt-3 w-full h-64 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-gradient-to-b from-white via-gray-50 to-gray-100 relative overflow-hidden group">
-      
-      {/* Glow effect */}
-      <div className="absolute inset-0 bg-blue-100 opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-xl pointer-events-none"></div>
-      
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-12 w-12 text-gray-400 mb-3 transform group-hover:scale-110 transition-transform duration-300"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={2}
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12v6M9 15l3-3 3 3M12 3v6" />
-      </svg>
-      
-      <span className="text-gray-500 text-center font-medium transition-colors duration-300 group-hover:text-blue-500">
-        Click or drag image here to upload
-      </span>
-      
-      <div className="absolute bottom-2 text-xs text-gray-400">
-        Supported formats: JPG, PNG
+      {/* License Expiry */}
+      <div>
+        <Label htmlFor="license-expiry">License Expiry</Label>
+        <Input id="license-expiry" type="date" className="mt-2" />
       </div>
     </div>
 
-    <Button variant="outline" className="mt-5 w-full hover:bg-blue-50 hover:text-blue-600 transition-colors duration-300">
-      Upload Image
-    </Button>
-     {/* Hidden file input */}
-        <input
-          type="file"
-          accept="image/*"
-          
-          
-          className="hidden"
-        />
-  </CardContent>
-</Card>
+    {/* Address */}
+    <div>
+      <Label htmlFor="address">Address</Label>
+      <Textarea
+        id="address"
+        rows={3}
+        placeholder="Enter full address"
+        className="mt-2"
+      />
+    </div>
+  </form>
+</TabsContent>
 
-  <Card>
+            </Tabs>
+          </Card>
+        </div>
+
+        {/* Right Sidebar - Documents & Related Vehicles */}
+        <div className="col-span-1 space-y-6">
+          {/* Documents Section */}
+          <Card>
             <CardHeader>
               <CardTitle>Documents</CardTitle>
               <CardDescription>
@@ -232,50 +237,47 @@ const AddAmbulance = () => {
 
           </Card>
 
+        <Card className="p-3">
+  <div className="flex items-center justify-between p-0">
+    <CardTitle className="text-base">Related Drivers</CardTitle>
+    <Button size="sm" variant="outline" className="h-8">
+      View
+    </Button>
+  </div>
+  <CardContent className="space-y-2 p-0">
+    {/* Related Driver Item */}
+    {[
+      { id: 1, name: "Ali Khan", license: "DL-12345" },
+      { id: 2, name: "Sara Ahmed", license: "DL-67890" },
+      { id: 3, name: "Hamza Rafiq", license: "DL-54321" },
+    ].map((driver) => (
+      <div
+        key={driver.id}
+        className="flex items-center justify-between border rounded-lg p-2"
+      >
+        <div className="flex items-center gap-3">
+          <span className="h-10 w-10 bg-muted flex items-center justify-center rounded">
+            👤
+          </span>
+          <div>
+            <p className="text-sm font-medium">{driver.name}</p>
+            <p className="text-sm text-muted-foreground">
+              License: {driver.license}
+            </p>
+          </div>
+        </div>
+        <Button size="icon" variant="ghost">
+          <Trash2 className="h-4 w-4" />
+        </Button>
+      </div>
+    ))}
+  </CardContent>
+</Card>
 
-
-
-
-          <Card className="p-3">
-            <div className="flex items-center justify-between p-0">
-              <CardTitle className="text-base">Related Vehicles</CardTitle>
-              <Button size="sm" variant="outline" className="h-8">
-                View
-              </Button>
-            </div>
-            <CardContent className="space-y-2 p-0">
-              {/* Related Vehicle Item */}
-              {[
-                { id: 1, name: "Toyota Corolla", license: "ABC-123" },
-                { id: 2, name: "Honda Civic", license: "XYZ-456" },
-                { id: 3, name: "Suzuki Cultus", license: "DEF-789" },
-              ].map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-between border rounded-lg p-2"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="h-10 w-10 bg-muted flex items-center justify-center rounded">
-                      🚗
-                    </span>
-                    <div>
-                      <p className="text-sm font-medium">{item.name}</p>
-                      <p className="text-sm text-muted-foreground">
-                        License: {item.license}
-                      </p>
-                    </div>
-                  </div>
-                  <Button size="icon" variant="ghost">
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
         </div>
       </div>
     </>
   );
 };
 
-export default AddAmbulance;
+export default AddDriver;

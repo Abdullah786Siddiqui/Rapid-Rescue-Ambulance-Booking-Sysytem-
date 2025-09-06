@@ -1,17 +1,15 @@
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle , CardContent , CardHeader} from "@/components/ui/card";
 
-import { Link } from "react-router-dom";
-import { SquarePlus } from "lucide-react";
+
 import DataTableDemo from "../Driver list/table/data-table";
 const Patientlist = () => {
   return (
 <>
 {/* Add Product bar  */}
- <Card className="p-4 flex flex-row max-sm:flex-col items-center justify-between">
+ <Card className="p-4 py-2 flex flex-row max-sm:flex-col items-center justify-between">
   {/* Left section: Title and description */}
-  <div className="flex flex-col space-y-1 max-sm:items-center">
+  <div className="flex flex-col space-y-1  max-sm:items-center">
     <CardTitle className="text-base font-semibold max-sm:text-center">Patients</CardTitle>
     <CardDescription className="text-sm text-muted-foreground text-center max-sm:text-center">
       Last Update 28 April 2024 at 8:43 PM
